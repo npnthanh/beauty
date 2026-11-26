@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "pages": 53,
+    "products": 377,
+    "collections": 42,
+    "collection_product": 474,
+    "product_variants": 5,
+    "media": 1097
+  },
+  "unavailable_image_urls": [
+    "https://cdn-aolkg.nitrocdn.com/JEsNUzsMoDdLqhSXkopLhNFWnBniacqf/assets/images/optimized/rev-45c7a07/www.yoganatomy.com/wp-content/uploads/2021/03/chaturanga-h.jpg"
+  ],
+  "notes": [
+    "Catalog snapshot, not an export of the original Shopify database.",
+    "Only four product detail pages were saved. Other products have card-level information.",
+    "Inventory and prices are historical snapshots. Checkout, account, newsletter and contact submissions need a backend integration.",
+    "YouTube video requires an internet connection."
+  ]
+}

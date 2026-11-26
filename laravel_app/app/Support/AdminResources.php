@@ -1,0 +1,32 @@
+<?php
+namespace App\Support;
+class AdminResources {
+    public static function all(): array {
+        $name=['Tên','text','required|string|max:190'];$image=['Ảnh','image','nullable|string|max:500'];$desc=['Mô tả','textarea','nullable|string|max:12000'];$active=['Hoạt động','checkbox','boolean'];$sort=['Thứ tự','number','required|integer|min:0|max:10000'];
+        return [
+            'products'=>['title'=>'Sản phẩm','table'=>'jaju_products','columns'=>['name'=>'Sản phẩm','category_id'=>'Danh mục','status'=>'Trạng thái'],'fields'=>[
+                'name'=>$name,'slug'=>['Đường dẫn','text','required|alpha_dash|max:190'],'category_id'=>['Danh mục','category','required|exists:jaju_categories,id'],'brand_id'=>['Thương hiệu','brand','nullable|exists:jaju_brands,id'],
+                'excerpt'=>['Mô tả ngắn','textarea','nullable|string|max:500'],'description'=>['Mô tả chi tiết','textarea','required|string|max:30000'],'ingredients'=>['Thành phần / chất liệu','textarea','nullable|string|max:10000'],'usage'=>['Hướng dẫn sử dụng','textarea','nullable|string|max:10000'],
+                'image'=>['Ảnh chính','image','required|string|max:500'],'gallery'=>['Ảnh bổ sung (mỗi đường dẫn một dòng)','textarea','nullable|string|max:6000'],'status'=>['Trạng thái','select','required|in:active,draft,archived',['active','draft','archived']],'featured'=>['Nổi bật trang chủ','checkbox','boolean'],'sort'=>$sort]],
+            'variants'=>['title'=>'Biến thể & giá bán','table'=>'jaju_variants','columns'=>['sku'=>'SKU','name'=>'Biến thể','price'=>'Giá','stock'=>'Tồn kho'],'fields'=>[
+                'product_id'=>['Sản phẩm','product','required|exists:jaju_products,id'],'name'=>$name,'sku'=>['SKU','text','required|alpha_dash|max:100'],'price'=>['Giá bán (USD)','money','required|numeric|min:0.01|max:100000'],'compare_price'=>['Giá niêm yết (USD)','money','nullable|numeric|gte:price|max:100000'],
+                'stock'=>['Tồn kho ban đầu (điều chỉnh tại mục Kho hàng)','number','required|integer|min:0|max:1000000'],'low_stock'=>['Ngưỡng sắp hết hàng','number','required|integer|min:0|max:10000'],'image'=>$image]],
+            'categories'=>['title'=>'Danh mục','table'=>'jaju_categories','columns'=>['name'=>'Danh mục','slug'=>'Đường dẫn','active'=>'Hoạt động'],'fields'=>['name'=>$name,'slug'=>['Đường dẫn','text','required|alpha_dash|max:190'],'parent_id'=>['Danh mục cha','category','nullable|exists:jaju_categories,id'],'description'=>$desc,'image'=>$image,'sort'=>$sort,'active'=>$active]],
+            'brands'=>['title'=>'Thương hiệu','table'=>'jaju_brands','columns'=>['name'=>'Thương hiệu','origin'=>'Xuất xứ'],'fields'=>['name'=>$name,'origin'=>['Xuất xứ','text','nullable|string|max:100'],'description'=>$desc]],
+            'coupons'=>['title'=>'Mã giảm giá','table'=>'jaju_coupons','columns'=>['code'=>'Mã','type'=>'Loại','value'=>'Giá trị','used'=>'Đã dùng','limit'=>'Giới hạn','active'=>'Hoạt động'],'fields'=>[
+                'code'=>['Mã giảm giá','text','required|alpha_dash|max:40'],'type'=>['Loại','select','required|in:percent,fixed',['percent','fixed']],'value'=>['Giá trị (% hoặc cent USD)','number','required|integer|min:1|max:1000000'],'min_order'=>['Đơn tối thiểu (USD)','money','required|numeric|min:0|max:100000'],
+                'limit'=>['Số lượt tối đa','number','required|integer|min:1|max:1000000'],'starts_at'=>['Ngày bắt đầu','date','nullable|date'],'ends_at'=>['Ngày kết thúc','date','nullable|date|after_or_equal:starts_at'],'active'=>$active]],
+            'posts'=>['title'=>'Bài viết & chính sách','table'=>'jaju_posts','columns'=>['title'=>'Tiêu đề','type'=>'Loại','published'=>'Xuất bản'],'fields'=>[
+                'title'=>['Tiêu đề','text','required|string|max:190'],'slug'=>['Đường dẫn','text','required|alpha_dash|max:190'],'type'=>['Loại','select','required|in:article,policy',['article','policy']],'image'=>$image,'excerpt'=>['Tóm tắt','textarea','nullable|string|max:500'],'body'=>['Nội dung (văn bản, xuống dòng để chia đoạn)','textarea','required|string|max:50000'],'published'=>['Xuất bản','checkbox','boolean']]],
+            'contacts'=>['title'=>'Yêu cầu tư vấn','table'=>'jaju_contacts','noCreate'=>true,'columns'=>['name'=>'Người gửi','subject'=>'Chủ đề','status'=>'Trạng thái','created_at'=>'Ngày gửi'],'fields'=>[
+                'name'=>$name,'email'=>['Email','email','required|email|max:190'],'phone'=>['Điện thoại','text','nullable|string|max:30'],'subject'=>['Chủ đề','text','required|string|max:150'],'message'=>['Nội dung khách gửi','textarea','required|string|max:5000'],'status'=>['Trạng thái','select','required|in:new,processing,closed',['new','processing','closed']],'admin_note'=>['Ghi chú xử lý','textarea','nullable|string|max:5000']]],
+            'banners'=>['title'=>'Banner','table'=>'jaju_banners','columns'=>['title'=>'Tiêu đề','sort'=>'Thứ tự','active'=>'Hoạt động'],'fields'=>[
+                'title'=>['Tiêu đề','text','required|string|max:190'],'subtitle'=>['Mô tả','textarea','nullable|string|max:500'],'image'=>['Ảnh banner','image','required|string|max:500'],'link'=>['Liên kết','text','required|string|max:500'],'button'=>['Nội dung nút','text','required|string|max:50'],'sort'=>$sort,'active'=>$active]],
+            'menus'=>['title'=>'Menu điều hướng','table'=>'jaju_menus','columns'=>['name'=>'Tên mục','url'=>'Liên kết','sort'=>'Thứ tự'],'fields'=>['name'=>$name,'url'=>['Liên kết','text','required|string|max:500'],'sort'=>$sort,'active'=>$active]],
+            'customers'=>['title'=>'Khách hàng','table'=>'users','noCreate'=>true,'noDelete'=>true,'columns'=>['name'=>'Khách hàng','email'=>'Email','phone'=>'Điện thoại','active'=>'Hoạt động'],'fields'=>['name'=>$name,'email'=>['Email','email','required|email|max:190'],'phone'=>['Điện thoại','text','nullable|string|max:30'],'active'=>$active]],
+            'staff'=>['title'=>'Nhân viên & phân quyền','table'=>'users','noDelete'=>true,'columns'=>['name'=>'Nhân viên','email'=>'Email','role'=>'Vai trò','active'=>'Hoạt động'],'fields'=>[
+                'name'=>$name,'email'=>['Email','email','required|email|max:190'],'phone'=>['Điện thoại','text','nullable|string|max:30'],'role'=>['Vai trò','select','required|in:admin,manager,editor,warehouse',['admin','manager','editor','warehouse']],'password'=>['Mật khẩu (để trống khi giữ nguyên)','password','nullable|string|min:10|max:120'],'active'=>$active]],
+        ];
+    }
+    public static function get(string $resource): array { $all=self::all();abort_unless(isset($all[$resource]),404);return $all[$resource]; }
+}
